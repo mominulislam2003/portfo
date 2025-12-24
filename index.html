@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mominul Islam - Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        app: {
+                            bg: '#0f172a',
+                            surface: '#1e293b',
+                            accent: '#38bdf8',
+                            text: '#f1f5f9',
+                            muted: '#94a3b8'
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.3s ease-out forwards',
+                        'slide-up': 'slideUp 0.4s ease-out forwards',
+                        'slide-in-right': 'slideInRight 0.4s ease-out forwards',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slideInRight: {
+                            '0%': { opacity: '0', transform: 'translateX(20px)' },
+                            '100%': { opacity: '1', transform: 'translateX(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        #mobile-header {
+            border-radius: 0 0 1em 1em;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            background: rgba(35, 65, 105, 0.7);
+            filter: drop-shadow(0 5px 10px rgba(255, 255, 255, 0.1));
+        }
+
+        #MobileNav {
+            border-radius: 1em 1em 0 0;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            background: rgba(35, 65, 105, 0.7);
+        }
+
+        #avatar {
+            border-radius: 0.75em;
+            background: linear-gradient(135deg, #00b3ff, #003953);
+            filter: drop-shadow(0 6px 12px rgba(255, 255, 255, 0.2));
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        /* Glassmorphism utilities */
+        .glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.07);
+            transform: translateY(-2px);
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        /* Timeline Dot Pulse Effect */
+        .timeline-dot::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            background: inherit;
+            border-radius: inherit;
+            animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+            opacity: 0.75;
+            z-index: -1;
+        }
+
+        @keyframes ping {
+
+            75%,
+            100% {
+                transform: translate(-50%, -50%) scale(2);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="bg-gradient-to-br from-slate-900 via-slate-900 to-black text-app-text font-sans h-screen overflow-hidden selection:bg-app-accent selection:text-slate-900">
+
+    <!-- App Container -->
+    <div class="flex h-full w-full max-w-[1920px] mx-auto relative">
+
+        <!-- Desktop Sidebar (Hidden on Mobile) -->
+        <aside
+            class="hidden md:flex flex-col w-24 lg:w-64 h-full glass border-r border-white/5 z-20 flex-shrink-0 transition-all duration-300">
+            <!-- Logo Area -->
+            <div class="h-20 flex items-center justify-center lg:justify-start lg:px-8 border-b border-white/5">
+                <div class="w-16 h-16 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/20">
+                    <span class="font-bold text-white text-xl"><img src="avatar.png" alt="avatar"></span>
+                </div>
+                <span class="ml-3 font-bold text-xl hidden lg:block tracking-tight">Mominul Islam</span>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="flex-1 py-8 px-2 lg:px-4 space-y-2">
+                <button onclick="router('home')"
+                    class="nav-item w-full flex items-center justify-center lg:justify-start p-3 rounded-xl text-app-muted hover:text-white hover:bg-white/5 transition-all group active-nav"
+                    data-target="home">
+                    <i data-lucide="home" class="w-6 h-6 group-hover:scale-110 transition-transform"></i>
+                    <span class="ml-3 font-medium hidden lg:block">Home</span>
+                </button>
+                <button onclick="router('projects')"
+                    class="nav-item w-full flex items-center justify-center lg:justify-start p-3 rounded-xl text-app-muted hover:text-white hover:bg-white/5 transition-all group"
+                    data-target="projects">
+                    <i data-lucide="folder-git-2" class="w-6 h-6 group-hover:scale-110 transition-transform"></i>
+                    <span class="ml-3 font-medium hidden lg:block">Projects</span>
+                </button>
+                <button onclick="router('resume')"
+                    class="nav-item w-full flex items-center justify-center lg:justify-start p-3 rounded-xl text-app-muted hover:text-white hover:bg-white/5 transition-all group"
+                    data-target="resume">
+                    <i data-lucide="file-text" class="w-6 h-6 group-hover:scale-110 transition-transform"></i>
+                    <span class="ml-3 font-medium hidden lg:block">Resume</span>
+                </button>
+                <button onclick="router('skills')"
+                    class="nav-item w-full flex items-center justify-center lg:justify-start p-3 rounded-xl text-app-muted hover:text-white hover:bg-white/5 transition-all group"
+                    data-target="skills">
+                    <i data-lucide="cpu" class="w-6 h-6 group-hover:scale-110 transition-transform"></i>
+                    <span class="ml-3 font-medium hidden lg:block">Skills</span>
+                </button>
+                <button onclick="router('contact')"
+                    class="nav-item w-full flex items-center justify-center lg:justify-start p-3 rounded-xl text-app-muted hover:text-white hover:bg-white/5 transition-all group"
+                    data-target="contact">
+                    <i data-lucide="mail" class="w-6 h-6 group-hover:scale-110 transition-transform"></i>
+                    <span class="ml-3 font-medium hidden lg:block">Contact</span>
+                </button>
+            </nav>
+
+            <!-- User Profile / Footer -->
+            <div class="p-4 border-t border-white/5">
+                <button onclick="openSettings()"
+                    class="w-full flex items-center justify-center lg:justify-start gap-3 p-2 rounded-xl hover:bg-white/5 transition-colors text-left group">
+                    <div class="relative">
+                        <img src="avatar.png" alt="Profile"
+                            class="w-10 h-10 rounded-full bg-slate-700 border-2 border-slate-600">
+                        <div
+                            class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-slate-900">
+                        </div>
+                    </div>
+                    <div class="hidden lg:block overflow-hidden">
+                        <p
+                            class="text-sm font-semibold truncate text-white group-hover:text-blue-400 transition-colors">
+                            Profile</p>
+                        <p class="text-xs text-app-muted truncate">Tap for details</p>
+                    </div>
+                    <i data-lucide="settings"
+                        class="ml-auto w-4 h-4 text-app-muted opacity-0 group-hover:opacity-100 transition-opacity hidden lg:block"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 h-full relative overflow-hidden flex flex-col">
+
+            <!-- Mobile Header -->
+            <header id="mobile-header"
+                class="md:hidden h-16 glass flex items-center justify-between px-4 sticky top-0 z-30 border-b border-white/5">
+                <div class="flex items-center gap-3">
+                    <div id="avatar" class="w-12 h-12 flex items-center justify-center">
+                        <img src="avatar.png" alt="avatar">
+                    </div>
+                    <span class="font-bold text-lg">Mominul Islam</span>
+                </div>
+                <button onclick="toggleMobileMenu()" class="p-2 text-app-muted hover:text-white">
+                    <i data-lucide="user" class="w-6 h-6"></i>
+                </button>
+            </header>
+
+            <!-- Scrollable Content Viewport -->
+            <div id="content-viewport"
+                class="flex-1 overflow-y-auto overflow-x-hidden p-4 md:p-8 lg:p-12 pb-24 md:pb-8 scroll-smooth">
+
+                <!-- SECTION: HOME -->
+                <section id="home" class="page-section min-h-full flex flex-col justify-center max-w-5xl mx-auto">
+                    <div class="space-y-8 animate-slide-up">
+                        <!-- Badge -->
+                        <div
+                            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-medium">
+                            <span class="relative flex h-2 w-2">
+                                <span
+                                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                            </span>
+                            Frontend Developer & UI Designer
+                        </div>
+
+                        <!-- Intro Header -->
+                        <div>
+                            <h1 class="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-4">
+                                Hi, I'm <span
+                                    class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">Mominul
+                                    Islam (Miad)</span>
+                            </h1>
+                            <p class="text-xl md:text-2xl text-white font-light">
+                                Creative Web Designer & Front-End Developer
+                            </p>
+                        </div>
+
+                        <!-- Bio Grid -->
+                        <div
+                            class="grid grid-cols-1 md:grid-cols-2 gap-8 text-app-muted leading-relaxed text-sm md:text-base">
+                            <div class="glass-card p-6 rounded-2xl border border-white/5">
+                                <h3 class="text-white text-lg font-semibold flex items-center gap-2 mb-3">
+                                    <i data-lucide="code-2" class="text-blue-400 w-5 h-5"></i> About Me
+                                </h3>
+                                <p>
+                                    I specialize in crafting <strong class="text-white">fast, responsive, and
+                                        accessible</strong> websites using HTML, CSS, and JavaScript. My focus is on
+                                    writing clean code, creating a smooth user experience, and delivering modern UI
+                                    designs that stand out.
+                                </p>
+                            </div>
+
+                            <div class="glass-card p-6 rounded-2xl border border-white/5">
+                                <h3 class="text-white text-lg font-semibold flex items-center gap-2 mb-3">
+                                    <i data-lucide="gamepad-2" class="text-purple-400 w-5 h-5"></i> Personal Interests
+                                </h3>
+                                <p>
+                                    Outside of coding, I’m a <strong class="text-white">passionate gamer</strong> — I
+                                    love playing Clash of Clans, Clash Royale, and Free Fire. Gaming often inspires my
+                                    design process, teaching me about balance, interactivity, and user engagement.
+                                </p>
+                            </div>
+                        </div>
+
+                        <p class="text-app-muted max-w-2xl border-l-2 border-blue-500/30 pl-4 italic">
+                            "I’m always open to new ideas, collaborations, and exciting projects — from simple landing
+                            pages to full-featured web apps."
+                        </p>
+
+                        <!-- Buttons -->
+                        <div class="flex flex-wrap gap-4 pt-2">
+                            <button onclick="router('projects')"
+                                class="px-6 py-3 rounded-xl bg-blue-500 hover:bg-blue-600 text-white font-medium transition-colors shadow-lg shadow-blue-500/25 flex items-center gap-2">
+                                View Projects
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="router('contact')"
+                                class="px-6 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/10 font-medium transition-colors flex items-center gap-2">
+                                Let's Collaborate
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: PROJECTS -->
+                <section id="projects" class="page-section hidden max-w-6xl mx-auto">
+                    <div class="flex items-center justify-between mb-8 animate-fade-in">
+                        <div>
+                            <h2 class="text-3xl font-bold">Featured Projects</h2>
+                            <p class="text-app-muted mt-1">Some of my best work</p>
+                        </div>
+                        <button class="text-sm text-blue-400 hover:text-blue-300 font-medium hidden md:block">View
+                            All</button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Project Card 1 -->
+                        <div class="glass-card rounded-2xl overflow-hidden group animate-slide-up"
+                            style="animation-delay: 0.1s;">
+                            <div class="h-48 bg-slate-800 relative overflow-hidden">
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent opacity-60 z-10">
+                                </div>
+                                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800"
+                                    alt="Project 1"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <div class="absolute top-3 right-3 z-20">
+                                    <div class="p-2 bg-black/50 backdrop-blur-md rounded-lg border border-white/10">
+                                        <i data-lucide="github" class="w-4 h-4 text-white"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="p-5">
+                                <div class="flex gap-2 mb-3">
+                                    <span
+                                        class="px-2 py-1 text-xs rounded-md bg-blue-500/10 text-blue-400 border border-blue-500/20">HTML5</span>
+                                    <span
+                                        class="px-2 py-1 text-xs rounded-md bg-purple-500/10 text-purple-400 border border-purple-500/20">CSS3</span>
+                                    <span
+                                        class="px-2 py-1 text-xs rounded-md bg-purple-500/10 text-yellow-400 border border-yellow-500/20">JavaScript</span>
+                                </div>
+                                <h3 class="text-xl font-bold mb-2 group-hover:text-blue-400 transition-colors">
+                                    E-Commerce Dashboard</h3>
+                                <p class="text-app-muted text-sm line-clamp-2 mb-4">A comprehensive analytics dashboard
+                                    for online retailers featuring real-time data visualization.</p>
+                                <a href="#"
+                                    class="text-sm font-medium text-white flex items-center gap-1 hover:gap-2 transition-all">
+                                    View Live Demo <i data-lucide="external-link" class="w-3 h-3 text-app-muted"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="resume" class="page-section hidden max-w-4xl mx-auto">
+                    <div class="flex flex-col md:flex-row items-start justify-between gap-6 mb-12 animate-fade-in">
+                        <div>
+                            <h2 class="text-3xl font-bold mb-2">Resume</h2>
+                            <p class="text-app-muted">Academic Journey & Life Events</p>
+                        </div>
+                        <button
+                            class="px-6 py-3 rounded-xl bg-blue-500 hover:bg-blue-600 text-white font-medium transition-colors shadow-lg shadow-blue-500/25 flex items-center gap-2 group">
+                            <i data-lucide="download" class="w-4 h-4 group-hover:scale-110 transition-transform"></i>
+                            <a href="Resume(miad).pdf">Download PDF</a>
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Experience/Timeline Column -->
+                        <div class="md:col-span-2 space-y-8">
+                            <h3 class="text-xl font-semibold flex items-center gap-2 animate-slide-in-right"
+                                style="animation-delay: 0.1s;">
+                                <i data-lucide="graduation-cap" class="text-blue-400"></i> Education History
+                            </h3>
+
+                            <div class="border-l-2 border-white/10 ml-3 space-y-12 pb-2">
+                                <!-- Entry 1 -->
+                                <div class="relative pl-8 animate-slide-up" style="animation-delay: 0.2s;">
+                                    <div
+                                        class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-blue-500 timeline-dot">
+                                    </div>
+                                    <div class="mb-1 text-sm text-blue-400 font-medium">2025 - Present</div>
+                                    <h4 class="text-lg font-bold text-white">Fazil (Degree)</h4>
+                                    <div class="text-sm text-gray-400 mb-3">Khulna Nesaria Kamil Madrasah</div>
+                                    <p class="text-app-muted text-sm leading-relaxed">
+                                        Admitted to Fazil (Degree) in Al-Hahith.
+                                    </p>
+                                    <div
+                                        class="mt-2 inline-block px-2 py-1 bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs rounded-md font-medium">
+                                        Class Roll: 01
+                                    </div>
+                                </div>
+
+                                <!-- Entry 2 -->
+                                <div class="relative pl-8 animate-slide-up" style="animation-delay: 0.3s;">
+                                    <div
+                                        class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-slate-700 border-2 border-slate-500">
+                                    </div>
+                                    <div class="mb-1 text-sm text-gray-500 font-medium">2023 - 2025</div>
+                                    <h4 class="text-lg font-bold text-white">Alim (HSC Equivalent)</h4>
+                                    <div class="text-sm text-gray-400 mb-3">Khulna Nesaria Kamil Madrasah</div>
+                                    <p class="text-app-muted text-sm leading-relaxed">
+                                        Admitted to class XI in 2023 and successfully appeared for the Alim examination
+                                        in 2025.
+                                    </p>
+                                </div>
+
+                                <!-- Entry 3 -->
+                                <div class="relative pl-8 animate-slide-up" style="animation-delay: 0.4s;">
+                                    <div
+                                        class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-slate-700 border-2 border-slate-500">
+                                    </div>
+                                    <div class="mb-1 text-sm text-gray-500 font-medium">2020 - 2023</div>
+                                    <h4 class="text-lg font-bold text-white">Dakhil (SSC Equivalent)</h4>
+                                    <div class="text-sm text-gray-400 mb-3">Gilatola Ahmadia Dakhil Madrasah</div>
+                                    <p class="text-app-muted text-sm leading-relaxed">
+                                        Admitted to class 8 in 2020. Studied through classes 9 and 10 and participated
+                                        in the Dakhil examination in 2023.
+                                    </p>
+                                </div>
+
+                                <!-- Entry 4 -->
+                                <div class="relative pl-8 animate-slide-up" style="animation-delay: 0.5s;">
+                                    <div
+                                        class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-slate-700 border-2 border-slate-500">
+                                    </div>
+                                    <div class="mb-1 text-sm text-gray-500 font-medium">2018 - 2019</div>
+                                    <h4 class="text-lg font-bold text-white">Hefz (Quran Memorization)</h4>
+                                    <div class="text-sm text-gray-400 mb-3">Chittagong & Khulna</div>
+                                    <p class="text-app-muted text-sm leading-relaxed">
+                                        Started Hefz studies in Chittagong, later shifted to Khulna in 2018, and
+                                        completed full memorization in 2019.
+                                    </p>
+                                </div>
+
+                                <!-- Entry 5 -->
+                                <div class="relative pl-8 animate-slide-up" style="animation-delay: 0.6s;">
+                                    <div
+                                        class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-slate-700 border-2 border-slate-500">
+                                    </div>
+                                    <div class="mb-1 text-sm text-gray-500 font-medium">2012</div>
+                                    <h4 class="text-lg font-bold text-white">Temporary Residence</h4>
+                                    <div class="text-sm text-gray-400 mb-3">Narayanganj</div>
+                                    <p class="text-app-muted text-sm leading-relaxed">
+                                        Lived in Narayanganj for eight months during 2012 before returning to
+                                        Chittagong.
+                                    </p>
+                                </div>
+
+                                <!-- Entry 6 -->
+                                <div class="relative pl-8 animate-slide-up" style="animation-delay: 0.7s;">
+                                    <div
+                                        class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-slate-700 border-2 border-slate-500">
+                                    </div>
+                                    <div class="mb-1 text-sm text-gray-500 font-medium">2009 - 2011</div>
+                                    <h4 class="text-lg font-bold text-white">Primary Education</h4>
+                                    <div class="text-sm text-gray-400 mb-3">Patenga Islamia Fazil Madrasah</div>
+                                    <p class="text-app-muted text-sm leading-relaxed">
+                                        Admitted for nursery and completed early primary education.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Side Column -->
+                        <div class="space-y-8">
+                            <h3 class="text-xl font-semibold flex items-center gap-2 animate-slide-in-right"
+                                style="animation-delay: 0.5s;">
+                                <i data-lucide="user" class="text-purple-400"></i> About Me
+                            </h3>
+
+                            <div class="glass-card p-5 rounded-xl animate-slide-up" style="animation-delay: 0.6s;">
+                                <p class="text-sm text-app-muted leading-relaxed mb-4">
+                                    Dedicated student with a strong foundation in Islamic studies and general education.
+                                    Currently pursuing a Fazil Degree with a focus on academic excellence.
+                                </p>
+                                <div class="flex items-center gap-2 text-sm text-white">
+                                    <i data-lucide="map-pin" class="w-4 h-4 text-purple-400"></i>
+                                    <span>Khulna, Bangladesh</span>
+                                </div>
+                            </div>
+
+                            <h3 class="text-xl font-semibold flex items-center gap-2 pt-4 animate-slide-in-right"
+                                style="animation-delay: 0.7s;">
+                                <i data-lucide="languages" class="text-yellow-400"></i> Languages
+                            </h3>
+
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center text-sm text-white animate-slide-up"
+                                    style="animation-delay: 0.8s;">
+                                    <span>Bengali</span>
+                                    <span class="text-app-muted">Native</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm text-white animate-slide-up"
+                                    style="animation-delay: 0.9s;">
+                                    <span>Arabic</span>
+                                    <span class="text-app-muted">Advanced</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm text-white animate-slide-up"
+                                    style="animation-delay: 1.0s;">
+                                    <span>English</span>
+                                    <span class="text-app-muted">Intermediate</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm text-white animate-slide-up"
+                                    style="animation-delay: 1.0s;">
+                                    <span>Urdu</span>
+                                    <span class="text-app-muted">Intermediate Fluency</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm text-white animate-slide-up"
+                                    style="animation-delay: 1.0s;">
+                                    <span>Persian</span>
+                                    <span class="text-app-muted">Speech Fluency</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: SKILLS -->
+                <section id="skills" class="page-section hidden max-w-4xl mx-auto">
+                    <div class="animate-fade-in mb-8">
+                        <h2 class="text-3xl font-bold">Technical Skills</h2>
+                        <p class="text-app-muted mt-1">My stack and tools</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 animate-slide-up">
+
+                        <!-- Frontend Block -->
+                        <div class="glass-card p-6 rounded-2xl">
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="p-2 bg-blue-500/20 rounded-lg text-blue-400">
+                                    <i data-lucide="layout" class="w-6 h-6"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold">Frontend</h3>
+                            </div>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span>HTML/CSS/JS</span>
+                                        <span class="text-app-muted">95%</span>
+                                    </div>
+                                    <div class="h-2 bg-slate-700 rounded-full overflow-hidden">
+                                        <div class="h-full bg-blue-500 w-[95%]"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span>Bootstrap</span>
+                                        <span class="text-app-muted">90%</span>
+                                    </div>
+                                    <div class="h-2 bg-slate-700 rounded-full overflow-hidden">
+                                        <div class="h-full bg-blue-500 w-[90%]"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span>Tailwind CSS</span>
+                                        <span class="text-app-muted">80%</span>
+                                    </div>
+                                    <div class="h-2 bg-slate-700 rounded-full overflow-hidden">
+                                        <div class="h-full bg-blue-500 w-[80%]"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8 animate-slide-up">
+                        <!-- Programming Block -->
+
+                        <div class="glass-card p-6 rounded-2xl">
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="p-2 bg-blue-500/20 rounded-lg text-blue-400">
+                                    <i data-lucide="settings" class="w-6 h-6"></i>
+                                </div>
+                                <h3 class="text-xl font-semibold">Programming</h3>
+                            </div>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span>C Programming</span>
+                                        <span class="text-app-muted">85%</span>
+                                    </div>
+                                    <div class="h-2 bg-slate-700 rounded-full overflow-hidden">
+                                        <div class="h-full bg-blue-500 w-[85%]"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span>Python</span>
+                                        <span class="text-app-muted">70%</span>
+                                    </div>
+                                    <div class="h-2 bg-slate-700 rounded-full overflow-hidden">
+                                        <div class="h-full bg-blue-500 w-[70%]"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between text-sm mb-1">
+                                        <span>Java</span>
+                                        <span class="text-app-muted">50%</span>
+                                    </div>
+                                    <div class="h-2 bg-slate-700 rounded-full overflow-hidden">
+                                        <div class="h-full bg-blue-500 w-[50%]"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tools Grid -->
+                    <div class="mt-8">
+                        <h3 class="text-lg font-semibold mb-4">Other Tools & Technologies</h3>
+                        <div class="flex flex-wrap gap-3">
+                            <span
+                                class="px-4 py-2 rounded-lg bg-white/5 border border-white/5 hover:bg-white/10 transition cursor-default">GitHub</span>
+                            <span
+                                class="px-4 py-2 rounded-lg bg-white/5 border border-white/5 hover:bg-white/10 transition cursor-default">Docker</span>
+                            <span
+                                class="px-4 py-2 rounded-lg bg-white/5 border border-white/5 hover:bg-white/10 transition cursor-default">Figma</span>
+                            <span
+                                class="px-4 py-2 rounded-lg bg-white/5 border border-white/5 hover:bg-white/10 transition cursor-default">AdobeXD</span>
+                            <span
+                                class="px-4 py-2 rounded-lg bg-white/5 border border-white/5 hover:bg-white/10 transition cursor-default">WordPress</span>
+                            <span
+                                class="px-4 py-2 rounded-lg bg-white/5 border border-white/5 hover:bg-white/10 transition cursor-default">Canva
+                                Pro</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: CONTACT -->
+                <section id="contact" class="page-section hidden max-w-2xl mx-auto">
+                    <div class="text-center mb-10 animate-fade-in">
+                        <div
+                            class="w-16 h-16 bg-blue-500/20 text-blue-400 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="send" class="w-8 h-8"></i>
+                        </div>
+                        <h2 class="text-3xl font-bold">Get In Touch</h2>
+                        <p class="text-app-muted mt-2">Have a project in mind? Let's talk.</p>
+                    </div>
+
+                    <form onsubmit="handleContact(event)"
+                        class="glass-card p-6 md:p-8 rounded-3xl space-y-4 animate-slide-up">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium text-gray-300">Name</label>
+                                <input type="text" id="contact-name" required placeholder="Full Name"
+                                    class="w-full bg-slate-900/50 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all text-sm">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm font-medium text-gray-300">Email</label>
+                                <input type="email" required placeholder="email@example.com"
+                                    class="w-full bg-slate-900/50 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all text-sm">
+                            </div>
+                        </div>
+                        <div class="space-y-2 relative">
+                            <label class="text-sm font-medium text-gray-300">Message</label>
+                            <textarea id="contact-message" rows="4" required placeholder="Tell me about your project..."
+                                class="w-full bg-slate-900/50 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all text-sm resize-none"></textarea>
+                        </div>
+                        <button type="submit"
+                            class="w-full py-4 bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-xl transition-all shadow-lg shadow-blue-500/25 active:scale-[0.98]">
+                            Send Message
+                        </button>
+                    </form>
+
+                    <div class="mt-8 flex justify-center gap-6">
+                        <a href="https://github.com/mominulislam2003"
+                            class="text-app-muted hover:text-white transition-colors"><i data-lucide="github"
+                                class="w-6 h-6"></i></a>
+                        <a href="mailto:mominulislam.miad@gmail.com"
+                            class="text-app-muted hover:text-white transition-colors"><i data-lucide="mail"
+                                class="w-6 h-6"></i></a>
+                        <a href="tel:+8801560019656" class="text-app-muted hover:text-white transition-colors"><i
+                                data-lucide="message-circle" class="w-6 h-6"></i></a>
+                        <a href="https://www.facebook.com/mominulislam.miad"
+                            class="text-app-muted hover:text-white transition-colors"><i data-lucide="facebook"
+                                class="w-6 h-6"></i></a>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+
+        <!-- Mobile Bottom Navigation (App Style) -->
+        <nav id="MobileNav"
+            class="md:hidden fixed bottom-0 left-0 right-0 h-16 glass border-t border-white/10 z-50 flex justify-around items-center px-2 pb-safe">
+            <button onclick="router('home')"
+                class="nav-item flex flex-col items-center justify-center w-full h-full text-app-muted active-nav"
+                data-target="home">
+                <i data-lucide="home" class="w-5 h-5 mb-1"></i>
+                <span class="text-[10px] font-medium">Home</span>
+            </button>
+            <button onclick="router('projects')"
+                class="nav-item flex flex-col items-center justify-center w-full h-full text-app-muted"
+                data-target="projects">
+                <i data-lucide="folder-git-2" class="w-5 h-5 mb-1"></i>
+                <span class="text-[10px] font-medium">Projects</span>
+            </button>
+            <div class="relative -top-5">
+                <button onclick="router('contact')"
+                    class="w-12 h-12 rounded-full bg-blue-500 shadow-lg shadow-blue-500/40 text-white flex items-center justify-center transform active:scale-90 transition-all">
+                    <i data-lucide="send" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <button onclick="router('skills')"
+                class="nav-item flex flex-col items-center justify-center w-full h-full text-app-muted"
+                data-target="skills">
+                <i data-lucide="cpu" class="w-5 h-5 mb-1"></i>
+                <span class="text-[10px] font-medium">Skills</span>
+            </button>
+            <button onclick="router('resume')"
+                class="nav-item flex flex-col items-center justify-center w-full h-full text-app-muted"
+                data-target="resume">
+                <i data-lucide="file-text" class="w-5 h-5 mb-1"></i>
+                <span class="text-[10px] font-medium">Resume</span>
+            </button>
+        </nav>
+
+        <!-- Simple Settings/Profile Modal (App Style) -->
+        <div id="settings-modal"
+            class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] hidden flex items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+            <div class="bg-slate-900 border border-white/10 rounded-3xl p-6 w-full max-w-sm transform scale-95 transition-transform duration-300"
+                id="settings-content">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold">Profile Info</h3>
+                    <button onclick="closeSettings()" class="p-2 bg-white/5 rounded-full hover:bg-white/10"><i
+                            data-lucide="x" class="w-4 h-4"></i></button>
+                </div>
+                <div class="flex flex-col items-center mb-6">
+                    <img src="avatar.png" class="w-20 h-20 rounded-full bg-slate-800 mb-3 border-4 border-slate-800">
+                    <h4 class="text-lg font-bold">Mominul Islam</h4>
+                    <p class="text-sm text-app-muted">Web Designer & Front-End Developer</p>
+                </div>
+                <div class="space-y-3">
+                    <button onclick="router('resume'); closeSettings();"
+                        class="w-full p-4 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-between transition">
+                        <span class="flex items-center gap-3"><i data-lucide="file-text"
+                                class="w-5 h-5 text-blue-400"></i>
+                            View Full Resume</span>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-app-muted"></i>
+                    </button>
+                    <button
+                        class="w-full p-4 rounded-xl bg-white/5 hover:bg-white/10 flex items-center justify-between transition">
+                        <span class="flex items-center gap-3"><i data-lucide="share-2"
+                                class="w-5 h-5 text-green-400"></i>
+                            <a href="https://2003-miad.netlify.app/" target="_blank">Share
+                                Profile</a></span>
+                        <i data-lucide="chevron-right" class="w-4 h-4 text-app-muted"></i>
+                    </button>
+                </div>
+                <button onclick="closeSettings()"
+                    class="w-full mt-6 py-3 bg-slate-800 rounded-xl font-medium hover:bg-slate-700 transition">Close</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast"
+        class="fixed top-4 right-4 z-[70] translate-x-40 opacity-0 transition-all duration-300 pointer-events-none">
+        <div
+            class="bg-slate-800 border border-blue-500/30 text-white px-6 py-3 rounded-xl shadow-2xl flex items-center gap-3">
+            <div class="w-2 h-2 rounded-full bg-blue-500"></div>
+            <span id="toast-msg">Message sent successfully!</span>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Router Function
+        function router(pageId) {
+            // 1. Update Active State in Nav
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                const target = item.getAttribute('data-target');
+                if (target === pageId) {
+                    item.classList.add('text-blue-400', 'active-nav');
+                    item.classList.remove('text-app-muted');
+                    // Add background for desktop
+                    if (window.innerWidth >= 768) {
+                        item.classList.add('bg-white/5');
+                    }
+                } else {
+                    item.classList.remove('text-blue-400', 'active-nav', 'bg-white/5');
+                    item.classList.add('text-app-muted');
+                    // Remove background for desktop
+                    if (window.innerWidth >= 768) {
+                        item.classList.remove('bg-white/5');
+                    }
+                }
+            });
+
+            // 2. Hide all sections
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(section => {
+                section.classList.add('hidden');
+                section.classList.remove('block');
+            });
+
+            // 3. Show target section
+            const targetSection = document.getElementById(pageId);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+                targetSection.classList.add('block');
+
+                // Re-trigger animations for that "fresh load" feel
+                const animatedElements = targetSection.querySelectorAll('.animate-slide-up, .animate-fade-in, .animate-slide-in-right');
+                animatedElements.forEach(el => {
+                    const currentAnim = el.style.animation;
+                    el.style.animation = 'none';
+                    el.offsetHeight; /* trigger reflow */
+                    el.style.animation = null; // revert to CSS-defined animation
+
+                    // Re-apply inline animation if it exists (for delays)
+                    if (el.getAttribute('style') && el.getAttribute('style').includes('animation')) {
+                        // If element had inline animation style, we might need to reset it differently
+                        // But for this simple implementation, the delays are in inline styles and the keyframes are in classes
+                        // Simply removing and re-adding the class might not be enough if animation name is in class
+                        // Reflow handles it
+                    }
+                });
+            }
+
+            // Scroll to top
+            document.getElementById('content-viewport').scrollTop = 0;
+        }
+
+        // Contact Form Handling
+        function handleContact(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerText;
+
+            // Loading State
+            btn.innerText = 'Sending...';
+            btn.disabled = true;
+            btn.classList.add('opacity-75');
+
+            // Simulate API call
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.disabled = false;
+                btn.classList.remove('opacity-75');
+                e.target.reset();
+                showToast('Message sent! I will get back to you soon.');
+            }, 1500);
+        }
+
+        // Settings Modal
+        function openSettings() {
+            const modal = document.getElementById('settings-modal');
+            const content = document.getElementById('settings-content');
+            modal.classList.remove('hidden');
+            // small delay to allow display:block to apply before opacity transition
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                content.classList.remove('scale-95');
+                content.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeSettings() {
+            const modal = document.getElementById('settings-modal');
+            const content = document.getElementById('settings-content');
+            modal.classList.add('opacity-0');
+            content.classList.remove('scale-100');
+            content.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        // Mobile Menu Logic (for header meatball menu)
+        function toggleMobileMenu() {
+            openSettings();
+        }
+
+        // Toast Notification
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = msg;
+
+            toast.classList.remove('translate-x-40', 'opacity-0');
+
+            setTimeout(() => {
+                toast.classList.add('translate-x-40', 'opacity-0');
+            }, 3000);
+        }
+
+        // Init: Set Home as active
+        document.addEventListener('DOMContentLoaded', () => {
+            router('home');
+        });
+
+    </script>
+</body>
+
+</html>
